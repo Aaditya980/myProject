@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Reset Password</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+<div class="form-box">
+<h2>Reset Password</h2>
+<input id="resetOtp" type="text" placeholder="Enter OTP">
+<input id="newPass" type="password" placeholder="New Password">
+<button onclick="resetPassword()" class="form-submit">Update Password</button>
+</div>
+
+<script>
+async function resetPassword(){
+    const email=localStorage.getItem("resetEmail");
+    const otp=document.getElementById("resetOtp").value;
+    const password=document.getElementById("newPass").value;
+
+    const res=await fetch("http://localhost:5000/api/auth/reset-password",{
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({email,otp,password})
+    });
+
+    const data=await res.json();
+    alert(data.message);
+
+    if(data.success){
+        localStorage.removeItem("resetEmail");
+        window.location.href="login.html";
+    }
+}
+</script>
+
+</body>
+</html>

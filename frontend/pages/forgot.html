@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Forgot Password</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+<div class="form-box">
+<h2>Forgot Password</h2>
+<input id="fpEmail" type="email" placeholder="Enter Email">
+<button onclick="sendResetOTP()" class="form-submit">Send OTP</button>
+</div>
+
+<script>
+async function sendResetOTP(){
+    const email=document.getElementById("fpEmail").value;
+
+    const res=await fetch("http://localhost:5000/api/auth/reset-request",{
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({email})
+    });
+
+    const data=await res.json();
+    alert(data.message);
+
+    if(data.status){
+      localStorage.setItem("resetEmail",email);
+      window.location.href="reset.html";
+    }
+}
+</script>
+</body>
+</html>

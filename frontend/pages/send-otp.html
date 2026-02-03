@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Send OTP</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<div class="form-box">
+  <h2>Verify Your Email</h2>
+  <p>Click the button below to receive OTP</p>
+
+  <input id="email" type="email" placeholder="Enter Email" />
+  
+  <button onclick="sendOtp()" class="form-submit">Send OTP</button>
+</div>
+
+<script src="../js/auth.js">
+
+    document.getElementById("email").value = localStorage.getItem("email");
+</script>
+</body>
+</html>

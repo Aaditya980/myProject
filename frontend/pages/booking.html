@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Booking</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="../js/booking.js" defer></script>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">EventBook</div>
+    <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="profile.html">Profile</a></li>
+    </ul>
+</nav>
+
+<div class="form-box">
+    <h2>Confirm Your Booking</h2>
+
+    <!-- <label >Full Name</label>
+    <input id="fullName" type="text" disabled/>
+
+    <label>Email:</label>
+    <input id="email" type="text" disabled/> -->
+
+    <!-- <label >Phone No:</label>
+    <input id="phone" type="text"/>
+ -->
+    <label>Service:</label>
+    <input id="serviceName" type="text" disabled />
+
+    <label>Price Range:</label>
+    <input id="servicePrice" type="text" disabled />
+
+    <label>Your Event Date:</label>
+    <input id="date" type="date">
+
+    <label>Your Location:</label>
+    <input id="location" type="text" placeholder="City, Area">
+
+    <button onclick="submitBooking()" class="form-submit">Submit Booking</button>
+</div>
+
+<script>
+document.getElementById("serviceName").value = localStorage.getItem("selectedService");
+document.getElementById("servicePrice").value = localStorage.getItem("servicePrice");
+
+async function submitBooking() {
+    const userToken = localStorage.getItem("token");
+    if (!userToken) return alert("Please login first!");
+
+    const bookingData = {
+        service: localStorage.getItem("selectedService"),
+        price: localStorage.getItem("servicePrice"),
+        date: document.getElementById("date").value,
+        location: document.getElementById("location").value
+    };
+
+    const res = await fetch("http://localhost:5000/api/bookings", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${userToken}`
+        },
+        body: JSON.stringify(bookingData)
+    });
+
+    const data = await res.json();
+    alert(data.message);
+}
+</script>
+
+</body>
+</html>

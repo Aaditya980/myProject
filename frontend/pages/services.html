@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Services - Event Booking</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+    <div class="logo">EventBook</div>
+    <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="services.html" class="active">Services</a></li>
+        <li><a href="booking.html">Booking</a></li>
+        <li><a href="login.html">Login</a></li>
+    </ul>
+</nav>
+
+<!-- Services Section -->
+<h2 style="text-align:center; margin-top:30px;">Available Event Services</h2>
+
+<div class="services">
+
+    <!-- Service Card 1 -->
+    <div class="card">
+        <img src="https://images.pexels.com/photos/265856/pexels-photo-265856.jpeg" alt="Wedding">
+        <h3>Wedding Event</h3>
+        <p>Full decoration, catering, photography & planning.</p>
+        <h3 style="color:#ff4b5c;">₹ 50,000 - ₹ 2,00,000</h3>
+        <button onclick="bookService('Wedding Event', '50000 - 200000')" class="btn">Book Now</button>
+    </div>
+
+    <!-- Service Card 2 -->
+    <div class="card">
+        <img src="https://images.pexels.com/photos/587741/pexels-photo-587741.jpeg" alt="Birthday">
+        <h3>Birthday Party</h3>
+        <p>Decoration, cake, photography, games & sound system.</p>
+        <h3 style="color:#ff4b5c;">₹ 10,000 - ₹ 60,000</h3>
+        <button onclick="bookService('Birthday Party', '10000 - 60000')" class="btn">Book Now</button>
+    </div>
+
+    <!-- Service Card 3 -->
+    <div class="card">
+        <img src="https://images.pexels.com/photos/3184325/pexels-photo-3184325.jpeg" alt="Corporate">
+        <h3>Corporate Events</h3>
+        <p>Seminar setup, projectors, sound, catering & badges.</p>
+        <h3 style="color:#ff4b5c;">₹ 30,000 - ₹ 3,00,000</h3>
+        <button onclick="bookService('Corporate Event', '30000 - 300000')" class="btn">Book Now</button>
+    </div>
+
+</div>
+
+<script src="../js/booking.js"></script>
+</body>
+</html>

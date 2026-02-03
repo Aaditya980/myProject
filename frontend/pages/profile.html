@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Your Profile</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="../js/profile.js" defer>
+        fetch("http://localhost:5000/api/users/profile", {
+           headers: { Authorization: `Bearer ${token}` }
+    });
+
+
+    </script>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">EventBook</div>
+    <ul>
+        <li><a href="../homepage.html">Home</a></li>
+        <li><button onclick="logout()" class="btn" style="border:none;">Logout</button></li>
+    </ul>
+</nav>
+
+<section class="profile-container">
+    <h1 id="greeting">Hello User 👋</h1>
+    <p id="emailDisplay">Loading...</p>
+</section>
+
+<section class="booking-section">
+    <h2>Your Bookings</h2>
+    <div id="bookingList" class="booking-cards">
+        <p>Fetching bookings...</p>
+    </div>
+</section>
+
+<button onclick="goHome()" class="btn hero-btn" style="margin:20px auto; display:block;">Back to Home</button>
+
+
+    <h3>${b.serviceName}</h3>
+    <p><strong>Date:</strong> ${b.eventDate}</p>
+    <p><strong>Location:</strong> ${b.location}</p>
+    <p><strong>Price:</strong> ₹${b.price}</p>
+    <button onclick="cancelBooking('${b._id}')" class="btn cancel-btn">
+      Cancel Booking
+    </button>
+  
+
+
+
+</body>
+</html>
